@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GugaMC - Serwer Minecraft</title>
+
   <style>
     body {
       background: #050505;
@@ -53,11 +54,20 @@
       margin: 15px 0 35px;
     }
 
-    .online { color: #22c55e; }
-    .offline { color: #ef4444; }
-    .checking { color: #aaaaaa; }
+    .online {
+      color: #22c55e;
+    }
+
+    .offline {
+      color: #ef4444;
+    }
+
+    .checking {
+      color: #aaaaaa;
+    }
   </style>
 </head>
+
 <body>
 
   <h1>Witaj na GugaMC</h1>
@@ -95,17 +105,24 @@
           "https://api.mcsrvstat.us/3/play.gugamc.xyz"
         );
 
-        if (!response.ok) throw new Error("API error");
+        if (!response.ok) {
+          throw new Error("API error");
+        }
 
         const data = await response.json();
 
-        if (data.online === true) {
+        if (
+          data.online === true &&
+          data.version &&
+          !data.version.includes("Offline")
+        ) {
           status.textContent = "ONLINE";
           status.className = "online";
         } else {
           status.textContent = "OFFLINE";
           status.className = "offline";
         }
+
       } catch (error) {
         status.textContent = "Nie można sprawdzić";
         status.className = "checking";
