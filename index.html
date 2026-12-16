@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GugaMC - Serwer Minecraft</title>
+  <style>
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px 15px;
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 50px;
+    }
+
+    p {
+      color: #aaa;
+      font-size: 18px;
+    }
+
+    .ip {
+      font-size: 23px;
+      margin: 15px 0 35px;
+    }
+
+    button {
+      background: #1677ff;
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 9px;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0861df;
+    }
+
+    #message {
+      color: #70aaff;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Witaj na GugaMC</h1>
+
+  <p>Stare IP serwera:</p>
+  <div class="ip">gugamc.aternos.me</div>
+
+  <p>Aktualne IP serwera:</p>
+  <div class="ip">play.gugamc.xyz</div>
+
+  <button onclick="copyIP()">📋 Kopiuj IP</button>
+  <div id="message"></div>
+
+  <script>
+    function copyIP() {
+      navigator.clipboard.writeText("play.gugamc.xyz")
+        .then(() => {
+          document.getElementById("message").textContent =
+            "Skopiowano IP!";
+        })
+        .catch(() => {
+          document.getElementById("message").textContent =
+            "Nie udało się skopiować IP.";
+        });
+    }
+  </script>
+
+</
+  body>
+</html>
