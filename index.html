@@ -12,6 +12,7 @@
       font-family: Arial, sans-serif;
       text-align: center;
       padding: 25px 15px 60px;
+      margin: 0;
     }
 
     .logo {
@@ -54,10 +55,88 @@
       color: #70aaff;
       margin-top: 15px;
     }
+
+    .menu-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #1677ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 20;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 260px;
+      height: 100%;
+      background: #111;
+      border-right: 1px solid #292929;
+      z-index: 30;
+      transition: left 0.3s ease;
+      padding-top: 75px;
+      box-sizing: border-box;
+      text-align: left;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 18px 25px;
+      font-size: 17px;
+    }
+
+    .sidebar a:hover {
+      background: #222;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 25px;
+      padding: 5px 10px;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 25;
+    }
+
+    .overlay.show {
+      display: block;
+    }
   </style>
 </head>
 
 <body>
+
+  <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <button class="close-button" onclick="toggleMenu()">✕</button>
+
+    <a href="https://gugamc.xyz">Strona główna</a>
+  </nav>
 
   <a href="https://gugamc.xyz">
     <img src="logo.png" alt="GugaMC" class="logo">
@@ -85,6 +164,11 @@
           document.getElementById("message").textContent =
             "Nie udało się skopiować IP.";
         });
+    }
+
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("show");
     }
   </script>
 
