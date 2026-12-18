@@ -1,9 +1,275 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<title>Pomoc GugaMC</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomoc - GugaMC</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      text-align: center;
+    }
+
+    .topbar {
+      height: 65px;
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .menu-button {
+      background: #1677ff;
+      color: white;
+      border: none;
+      border-radius: 7px;
+      width: 38px;
+      height: 36px;
+      font-size: 19px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .topbar a {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
+    }
+
+    .content {
+      padding: 35px 15px 60px;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 17px;
+      margin-bottom: 40px;
+    }
+
+    .faq {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .question {
+      width: 100%;
+      background: transparent;
+      color: white;
+      border: none;
+      padding: 22px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .question:hover {
+      background: #202020;
+    }
+
+    .arrow {
+      color: #48a0ff;
+      transition: transform 0.3s;
+      font-size: 20px;
+    }
+
+    .faq.open .arrow {
+      transform: rotate(180deg);
+    }
+
+    .answer {
+      display: none;
+      padding: 0 20px 22px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .faq.open .answer {
+      display: block;
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      max-width: 750px;
+      margin: 18px auto 0;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 260px;
+      height: 100%;
+      background: #111;
+      border-right: 1px solid #292929;
+      z-index: 30;
+      transition: left 0.3s ease;
+      padding-top: 75px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar.open {
+      left: 0;
+    }
+
+    .sidebar a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      padding: 18px 25px;
+      font-size: 17px;
+    }
+
+    .sidebar a:hover {
+      background: #222;
+    }
+
+    .social-link {
+      margin-top: auto;
+      margin-bottom: 15px;
+      border-top: 1px solid #333;
+      color: #48a0ff !important;
+      font-weight: bold;
+      background: #191f2a;
+    }
+
+    .social-link:hover {
+      background: #222f42 !important;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 25;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .question {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
+  <header class="topbar">
+    <button class="menu-button" onclick="toggleMenu()">☰</button>
+
+    <a href="https://gugamc.xyz">
+      <img src="../logo.png" alt="GugaMC" class="logo">
+    </a>
+  </header>
+
+  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+  <nav class="sidebar" id="sidebar">
+    <button class="close-button" onclick="toggleMenu()">✕</button>
+
+    <a href="https://gugamc.xyz">Strona główna</a>
+    <a href="https://gugamc.xyz/administracja">Administracja serwera</a>
+
+    <a href="https://gugamc.xyz/sociale" class="social-link">
+      ✦ Media społecznościowe
+    </a>
+  </nav>
+
+  <main class="content">
+
+    <h1>Pomoc GugaMC</h1>
+    <p class="subtitle">Znajdź odpowiedzi na najczęściej zadawane pytania!</p>
+
+    <div class="faq" id="faq1">
+
+      <button class="question" onclick="toggleFaq('faq1')">
+        <span>Jak wejść na serwer?</span>
+        <span class="arrow">⌄</span>
+      </button>
+
+      <div class="answer">
+        <p>Obejrzyj film instruktażowy, który pokaże Ci, jak dołączyć do GugaMC!</p>
+
+        <video controls playsinline preload="metadata">
+          <source src="jak-wejsc-na-serwer.mp4" type="video/mp4">
+          Twoja przeglądarka nie obsługuje odtwarzania tego filmu.
+        </video>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("overlay").classList.toggle("show");
+    }
+
+    function toggleFaq(id) {
+      document.getElementById(id).classList.toggle("open");
+    }
+  </script>
+
 </body>
 </html>
