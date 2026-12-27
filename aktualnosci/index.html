@@ -146,31 +146,70 @@
     }
 
     .share-button {
-      width: 42px;
       height: 42px;
+      min-width: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 0;
+      padding: 0 10px;
       background: #202a38;
       color: #58a5ff;
       border: 1px solid #34465c;
       border-radius: 9px;
       cursor: pointer;
-      transition: background 0.2s;
+      overflow: hidden;
+      transition: background 0.2s, padding 0.25s, gap 0.25s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
-    .share-button:hover {
+    .share-button:hover,
+    .share-button:focus-visible {
       background: #293c55;
     }
 
     .share-button svg {
       width: 21px;
       height: 21px;
+      flex-shrink: 0;
       fill: none;
       stroke: currentColor;
       stroke-width: 2;
       stroke-linecap: round;
       stroke-linejoin: round;
+    }
+
+    .share-label {
+      max-width: 0;
+      opacity: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      font-size: 14px;
+      font-weight: bold;
+      transition: max-width 0.25s, opacity 0.2s;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .share-button:hover {
+        gap: 8px;
+        padding: 0 13px;
+      }
+
+      .share-button:hover .share-label {
+        max-width: 90px;
+        opacity: 1;
+      }
+    }
+
+    .share-button.touch-active {
+      gap: 8px;
+      padding: 0 13px;
+    }
+
+    .share-button.touch-active .share-label {
+      max-width: 90px;
+      opacity: 1;
     }
 
     .message {
@@ -427,7 +466,7 @@
 
   <script>
     let selectedPost = null;
-    let loadedPosts = [];
+    let touchTimers = new WeakMap();
 
     function goBack() {
       if (window.history.length > 1) {
@@ -537,9 +576,44 @@
           <path d="M8.7 10.7l6.6-4.4"></path>
           <path d="M8.7 13.3l6.6 4.4"></path>
         </svg>
+        <span class="share-label">Udostępnij</span>
       `;
 
-      shareButton.addEventListener("click", () => {
+      let longPressTriggered = false;
+
+      shareButton.addEventListener("pointerdown", event => {
+        if (event.pointerType === "touch") {
+          longPressTriggered = false;
+
+          const timer = setTimeout(() => {
+            shareButton.classList.add("touch-active");
+            longPressTriggered = true;
+          }, 450);
+
+          touchTimers.set(shareButton, timer);
+        }
+      });
+
+      function cancelLongPress() {
+        const timer = touchTimers.get(shareButton);
+
+        if (timer) {
+          clearTimeout(timer);
+          touchTimers.delete(shareButton);
+        }
+      }
+
+      shareButton.addEventListener("pointerup", cancelLongPress);
+      shareButton.addEventListener("pointerleave", cancelLongPress);
+      shareButton.addEventListener("pointercancel", cancelLongPress);
+
+      shareButton.addEventListener("click", event => {
+        if (event.pointerType === "touch" && longPressTriggered) {
+          event.preventDefault();
+          event.stopPropagation();
+          return;
+        }
+
         openShareModal(post);
       });
 
@@ -660,7 +734,7 @@
           })
         );
 
-        loadedPosts = results
+        const loadedPosts = results
           .filter(post => post !== null)
           .sort((a, b) => b.id - a.id);
 
@@ -677,8 +751,6 @@
 
           if (!post) {
             list.textContent = "Nie znaleziono udostępnionego posta.";
-            document.getElementById("pageTitle").textContent = "Aktualności GugaMC";
-            document.getElementById("pageSubtitle").textContent = "";
             return;
           }
 
