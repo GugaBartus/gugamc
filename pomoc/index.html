@@ -123,6 +123,11 @@
       display: block;
     }
 
+    .warning {
+      color: #ff4545;
+      font-weight: bold;
+    }
+
     video {
       display: block;
       width: 100%;
@@ -262,6 +267,21 @@
           <source src="jak-wejsc-na-serwer.mp4" type="video/mp4">
           Twoja przeglądarka nie obsługuje odtwarzania tego filmu.
         </video>
+      </div>
+
+    </div>
+
+    <div class="faq" id="faq2">
+
+      <button class="question" onclick="toggleFaq('faq2')">
+        <span>Co zrobić, gdy serwer jest wyłączony?</span>
+        <span class="arrow">⌄</span>
+      </button>
+
+      <div class="answer">
+        <p>GugaMC nie jest 24/7. Jeśli serwer nie jest online, spróbuj ponownie potem.</p>
+
+        <p class="warning">⚠ Uwaga! W niektóre dni serwer może być wyłączony.</p>
       </div>
 
     </div>
