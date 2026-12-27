@@ -466,7 +466,6 @@
 
   <script>
     let selectedPost = null;
-    let touchTimers = new WeakMap();
 
     function goBack() {
       if (window.history.length > 1) {
@@ -579,41 +578,30 @@
         <span class="share-label">Udostępnij</span>
       `;
 
-      let longPressTriggered = false;
+      let longPressTimer = null;
 
       shareButton.addEventListener("pointerdown", event => {
         if (event.pointerType === "touch") {
-          longPressTriggered = false;
-
-          const timer = setTimeout(() => {
+          longPressTimer = setTimeout(() => {
             shareButton.classList.add("touch-active");
-            longPressTriggered = true;
           }, 450);
-
-          touchTimers.set(shareButton, timer);
         }
       });
 
-      function cancelLongPress() {
-        const timer = touchTimers.get(shareButton);
-
-        if (timer) {
-          clearTimeout(timer);
-          touchTimers.delete(shareButton);
+      function endTouch() {
+        if (longPressTimer) {
+          clearTimeout(longPressTimer);
+          longPressTimer = null;
         }
+
+        shareButton.classList.remove("touch-active");
       }
 
-      shareButton.addEventListener("pointerup", cancelLongPress);
-      shareButton.addEventListener("pointerleave", cancelLongPress);
-      shareButton.addEventListener("pointercancel", cancelLongPress);
+      shareButton.addEventListener("pointerup", endTouch);
+      shareButton.addEventListener("pointerleave", endTouch);
+      shareButton.addEventListener("pointercancel", endTouch);
 
-      shareButton.addEventListener("click", event => {
-        if (event.pointerType === "touch" && longPressTriggered) {
-          event.preventDefault();
-          event.stopPropagation();
-          return;
-        }
-
+      shareButton.addEventListener("click", () => {
         openShareModal(post);
       });
 
