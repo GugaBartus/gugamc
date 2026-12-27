@@ -60,7 +60,7 @@
 
     h1 {
       font-size: 42px;
-      margin: 45px 0 50px;
+      margin: 45px 0 20px;
     }
 
     p {
@@ -68,28 +68,87 @@
       font-size: 18px;
     }
 
-    .ip {
-      font-size: 23px;
-      margin: 15px 0 25px;
+    .server-info {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 14px;
+      max-width: 430px;
+      margin: 30px auto;
+      padding: 25px 20px;
     }
 
-    .copy-button {
+    .server-info p {
+      margin: 8px 0;
+    }
+
+    .ip {
+      font-size: 24px;
+      font-weight: bold;
+      color: white;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .version {
+      color: #aaa;
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .copy-button,
+    .mod-button {
+      display: inline-block;
       background: #1677ff;
       color: white;
       border: none;
-      padding: 14px 30px;
+      padding: 14px 25px;
       border-radius: 9px;
       font-size: 17px;
+      font-weight: bold;
       cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      margin: 6px;
     }
 
-    .copy-button:hover {
+    .copy-button:hover,
+    .mod-button:hover {
       background: #0861df;
+    }
+
+    .mod-button {
+      background: #191f2a;
+      border: 1px solid #2878d8;
+      color: #48a0ff;
+    }
+
+    .mod-button:hover {
+      background: #222f42;
     }
 
     #message {
       color: #70aaff;
       margin-top: 15px;
+      font-size: 15px;
+    }
+
+    .warning {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 18px 20px;
+      background: #241010;
+      border: 1px solid #8e2929;
+      border-radius: 12px;
+      color: #ff5555;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .warning strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 7px;
+      color: #ff4545;
     }
 
     .sidebar {
@@ -170,7 +229,7 @@
       }
 
       .ip {
-        font-size: 20px;
+        font-size: 21px;
       }
     }
   </style>
@@ -193,6 +252,7 @@
 
     <a href="https://gugamc.xyz">Strona główna</a>
     <a href="https://gugamc.xyz/administracja">Administracja serwera</a>
+    <a href="https://gugamc.xyz/mod">GugaMC Mod</a>
 
     <a href="https://gugamc.xyz/pomoc" class="help-link">
       Pomoc
@@ -205,14 +265,37 @@
 
   <h1>Witaj na GugaMC</h1>
 
-  <p>Stare IP serwera:</p>
-  <div class="ip">gugamc.aternos.me</div>
+  <p>Dołącz do naszej społeczności Minecraft!</p>
 
-  <p>Aktualne IP serwera:</p>
-  <div class="ip">play.gugamc.xyz</div>
+  <section class="server-info">
 
-  <button class="copy-button" onclick="copyIP()">📋 Kopiuj IP</button>
-  <div id="message"></div>
+    <p>IP serwera:</p>
+    <div class="ip">play.gugamc.xyz</div>
+
+    <div class="version">Wersja: 1.21.3+</div>
+
+    <button class="copy-button" onclick="copyIP()">
+      📋 Kopiuj IP
+    </button>
+
+    <div id="message"></div>
+
+  </section>
+
+  <div class="warning">
+    <strong>⚠ UWAGA! Nieaktualne adresy serwera!</strong>
+    Aktualny adres serwera GugaMC to
+    <b>play.gugamc.xyz</b>.
+
+    Jeśli na listach serwerów lub w innych miejscach
+    widzisz adresy takie jak <b>gugamc.aternos.me</b>
+    lub <b>gugamc.cldly.gg</b>, pamiętaj, że są to
+    nieaktualne adresy. Korzystaj wyłącznie z aktualnego IP!
+  </div>
+
+  <a href="https://gugamc.xyz/mod" class="mod-button">
+    ⚙ Pobierz GugaMC Mod
+  </a>
 
   <script>
     function copyIP() {
