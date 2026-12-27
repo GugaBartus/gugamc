@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktualności - GugaMC</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      text-align: center;
+    }
+
+    .topbar {
+      height: 65px;
+      background: #101010;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .back-button {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1677ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 25px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .topbar-title {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .content {
+      max-width: 850px;
+      padding: 35px 15px 60px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #aaa;
+      font-size: 17px;
+      margin-bottom: 40px;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .news-card {
+      background: #151515;
+      border: 1px solid #292929;
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .news-image {
+      display: block;
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      background: #080808;
+    }
+
+    .news-content {
+      padding: 23px;
+    }
+
+    .news-title {
+      font-size: 25px;
+      font-weight: bold;
+      margin: 0 0 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .news-info {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .news-text {
+      color: #ddd;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-wrap: anywhere;
+    }
+
+    .news-text p {
+      margin: 0 0 10px;
+    }
+
+    .news-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message {
+      color: #999;
+      font-size: 16px;
+      padding: 30px 10px;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .news-title {
+        font-size: 21px;
+      }
+
+      .news-content {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <button class="back-button" onclick="goBack()" aria-label="Wróć">←</button>
+    <div class="topbar-title">GugaMC</div>
+  </header>
+
+  <main class="content">
+
+    <h1>Aktualności GugaMC</h1>
+    <p class="subtitle">Wszystkie najnowsze informacje z naszego serwera!</p>
+
+    <div class="news-list" id="newsList">
+      <p class="message">Ładowanie aktualności...</p>
+    </div>
+
+  </main>
+
+  <script>
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "https://gugamc.xyz";
+      }
+    }
+
+    function getField(text, name) {
+      const regex = new RegExp("^" + name + ":\\s*(.*)$", "mi");
+      const match = text.match(regex);
+      return match ? match[1].trim() : "";
+    }
+
+    function parsePost(text) {
+      const id = Number(getField(text, "ID"));
+      const title = getField(text, "Tytul");
+      const date = getField(text, "Data");
+      const author = getField(text, "Autor");
+      const image = getField(text, "Obraz");
+
+      const bodyMatch = text.match(/^Tresc:\s*\r?\n([\s\S]*)$/mi);
+      const body = bodyMatch ? bodyMatch[1] : "";
+
+      const paragraphs = body
+        .split(/\r?\n/)
+        .filter(line => line.trim().startsWith("- "))
+        .map(line => line.trim().substring(2).trim())
+        .filter(line => line.length > 0);
+
+      return {
+        id,
+        title,
+        date,
+        author,
+        image,
+        paragraphs
+      };
+    }
+
+    function createPost(post) {
+      const card = document.createElement("article");
+      card.className = "news-card";
+
+      if (post.image && post.image.toUpperCase() !== "NONE") {
+        const img = document.createElement("img");
+        img.className = "news-image";
+        img.src = post.image;
+        img.alt = post.title || "Obraz aktualności";
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        card.appendChild(img);
+      }
+
+      const content = document.createElement("div");
+      content.className = "news-content";
+
+      const title = document.createElement("h2");
+      title.className = "news-title";
+      title.textContent = post.title || "Bez tytułu";
+
+      const info = document.createElement("div");
+      info.className = "news-info";
+      info.textContent = [post.date, post.author ? "Autor: " + post.author : ""]
+        .filter(Boolean)
+        .join(" • ");
+
+      const text = document.createElement("div");
+      text.className = "news-text";
+
+      post.paragraphs.forEach(paragraph => {
+        const p = document.createElement("p");
+        p.textContent = paragraph;
+        text.appendChild(p);
+      });
+
+      content.appendChild(title);
+      content.appendChild(info);
+      content.appendChild(text);
+      card.appendChild(content);
+
+      return card;
+    }
+
+    async function loadNews() {
+      const list = document.getElementById("newsList");
+
+      try {
+        const response = await fetch("posts.json", {
+          cache: "no-store"
+        });
+
+        if (!response.ok) {
+          throw new Error("Nie udało się pobrać listy postów.");
+        }
+
+        const files = await response.json();
+
+        if (!Array.isArray(files) || files.length === 0) {
+          list.textContent = "Nie ma jeszcze żadnych aktualności.";
+          return;
+        }
+
+        const results = await Promise.all(
+          files.map(async file => {
+            try {
+              const postResponse = await fetch(file, {
+                cache: "no-store"
+              });
+
+              if (!postResponse.ok) {
+                return null;
+              }
+
+              const post = parsePost(await postResponse.text());
+
+              if (!Number.isFinite(post.id)) {
+                return null;
+              }
+
+              return post;
+            } catch {
+              return null;
+            }
+          })
+        );
+
+        const posts = results
+          .filter(post => post !== null)
+          .sort((a, b) => b.id - a.id);
+
+        list.replaceChildren();
+
+        if (posts.length === 0) {
+          list.textContent = "Nie udało się znaleźć żadnych aktualności.";
+          return;
+        }
+
+        posts.forEach(post => {
+          list.appendChild(createPost(post));
+        });
+
+      } catch (error) {
+        list.textContent = "Nie udało się załadować aktualności. Sprawdź plik posts.json.";
+      }
+    }
+
+    loadNews();
+  </script>
+
+</body>
+</html>
