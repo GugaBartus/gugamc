@@ -1,0 +1,12 @@
+ID: 1
+Tytul: Pierwszy post!
+Data: 27.12.2026
+Autor: GugaBartus
+Obraz: NONE
+
+Tresc:
+- Witamy na GugaMC!
+- Oto pierwszy post na stronie internetowej https://gugamc.xyz
+-
+- Zapraszamy do gry na Minecraft na IP: play.gugamc.xyz
+- Wersja: 1.21.3
