@@ -103,7 +103,11 @@
   </main>
 
   <script>
-    const missingLink = window.location.pathname + window.location.search + window.location.hash;
+    const missingLink =
+      window.location.origin +
+      window.location.pathname +
+      window.location.search +
+      window.location.hash;
 
     document.getElementById("missing-link").textContent = missingLink;
   </script>
