@@ -1,0 +1,8 @@
+ID: 2
+Tytul: TESTOWY POST
+Data: TEST
+Autor: TEST
+Obraz: obrazy/Untitled164_20261216201934.png
+
+Tresc:
+- TEST
