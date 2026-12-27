@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - GugaMC</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: white;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      width: 100%;
+    }
+
+    .logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 100px;
+      margin: 0;
+      font-weight: bold;
+      color: white;
+    }
+
+    p {
+      font-size: 21px;
+      color: #ccc;
+      margin: 15px 0 30px;
+      overflow-wrap: anywhere;
+    }
+
+    #missing-link {
+      color: #ff4545;
+      font-weight: bold;
+    }
+
+    .home-button {
+      display: inline-block;
+      background: #1677ff;
+      color: white;
+      text-decoration: none;
+      padding: 14px 25px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+
+    .home-button:hover {
+      background: #0864df;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 80px;
+      }
+
+      p {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <img src="/logo.png" alt="GugaMC" class="logo">
+
+    <h1>404</h1>
+
+    <p>
+      GugaMC nie znalazł
+      <span id="missing-link"></span>
+      :(
+    </p>
+
+    <a href="https://gugamc.xyz" class="home-button">
+      Wróć na stronę główną
+    </a>
+
+  </main>
+
+  <script>
+    const missingLink = window.location.pathname + window.location.search + window.location.hash;
+
+    document.getElementById("missing-link").textContent = missingLink;
+  </script>
+
+</body>
+</html>
