@@ -45,12 +45,13 @@
       cursor: pointer;
     }
 
-    .topbar-title {
+    .topbar-logo {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      font-size: 20px;
-      font-weight: bold;
+      width: 43px;
+      height: 43px;
+      object-fit: contain;
     }
 
     .content {
@@ -124,6 +125,16 @@
       margin-bottom: 0;
     }
 
+    .news-text a {
+      color: #48a0ff;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .news-text a:hover {
+      text-decoration: underline;
+    }
+
     .message {
       color: #999;
       font-size: 16px;
@@ -150,7 +161,9 @@
 
   <header class="topbar">
     <button class="back-button" onclick="goBack()" aria-label="Wróć">←</button>
-    <div class="topbar-title">GugaMC</div>
+    <a href="https://gugamc.xyz">
+      <img class="topbar-logo" src="../logo.png" alt="GugaMC">
+    </a>
   </header>
 
   <main class="content">
@@ -237,7 +250,22 @@
 
       post.paragraphs.forEach(paragraph => {
         const p = document.createElement("p");
-        p.textContent = paragraph;
+
+        const parts = paragraph.split(/(https?:\/\/[^\s]+)/g);
+
+        parts.forEach(part => {
+          if (/^https?:\/\//i.test(part)) {
+            const link = document.createElement("a");
+            link.href = part;
+            link.textContent = part;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            p.appendChild(link);
+          } else {
+            p.appendChild(document.createTextNode(part));
+          }
+        });
+
         text.appendChild(p);
       });
 
