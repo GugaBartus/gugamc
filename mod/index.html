@@ -127,7 +127,13 @@
 
     .version {
       color: #aaa;
-      margin: 12px 0 25px;
+      margin: 12px 0 10px;
+    }
+
+    .release-date {
+      color: #888;
+      font-size: 14px;
+      margin: 0 0 25px;
     }
 
     .download-button {
@@ -184,7 +190,7 @@
     }
 
     .older-versions.show {
-      max-height: 1000px;
+      max-height: 1200px;
       opacity: 1;
       margin: 12px auto 0;
       padding: 12px;
@@ -202,7 +208,13 @@
 
     .older-version h3 {
       font-size: 17px;
-      margin: 0 0 12px;
+      margin: 0 0 8px;
+    }
+
+    .old-release-date {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 12px;
     }
 
     .old-description-button {
@@ -241,6 +253,35 @@
       max-height: 300px;
       opacity: 1;
       padding: 0 10px 12px;
+    }
+
+    .old-changes {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 0 10px;
+      transition:
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.4s ease;
+    }
+
+    .old-changes.show {
+      max-height: 300px;
+      opacity: 1;
+      padding: 0 10px 12px;
+    }
+
+    .old-changes ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .old-changes li {
+      margin-bottom: 6px;
     }
 
     .old-requirements-title {
@@ -368,7 +409,8 @@
 
     @media (prefers-reduced-motion: reduce) {
       .older-versions,
-      .old-description {
+      .old-description,
+      .old-changes {
         transition: none;
       }
     }
@@ -424,9 +466,8 @@
       <h2>Zmiany:</h2>
 
       <ul class="changes">
-        <li>Ulepszony interfejs.</li>
-        <li>Zmieniony domyślny klawisz otwierania GUI na Prawy Shift.</li>
-        <li>Dodano obsługę poruszania się po GUI za pomocą strzałek.</li>
+        <li>Dodano obsługę polskich znaków do menu.</li>
+        <li>Dodano blokadę moda na innych serwerach niż play.gugamc.xyz.</li>
       </ul>
     </section>
 
@@ -442,14 +483,15 @@
     <section class="section download-section">
       <h2>Pobierz GugaMC Mod</h2>
 
-      <p class="version">Aktualna wersja: 1.1</p>
+      <p class="version">Aktualna wersja: 1.2</p>
+      <p class="release-date">Data wydania: 28 gru 2026</p>
 
       <a
         class="download-button"
-        href="/files/download/gugamc-mod-1.1.jar"
-        download="gugamc-mod-1.1.jar"
+        href="/files/download/gugamc-mod-1.2.jar"
+        download="gugamc-mod-1.2.jar"
       >
-        Pobierz GugaMC Mod 1.1
+        Pobierz GugaMC Mod 1.2
       </a>
 
       <button
@@ -465,12 +507,69 @@
       <div class="older-versions" id="olderVersions">
 
         <div class="older-version">
+          <h3>GugaMC Mod 1.1</h3>
+          <div class="old-release-date">Data wydania: 28 gru 2026</div>
+
+          <button
+            class="old-description-button"
+            id="descriptionButton2"
+            onclick="toggleOldSection('description2', 'descriptionButton2', 'Opis')"
+            aria-expanded="false"
+            aria-controls="description2"
+          >
+            Opis ▼
+          </button>
+
+          <div class="old-description" id="description2">
+            GugaMC Mod umożliwia szybkie przechodzenie pomiędzy trybami
+            serwera. Po naciśnięciu domyślnego klawisza Prawy Shift otwiera się
+            menu moda. W zakładce Tryby dostępne są wszystkie tryby serwera
+            GugaMC. Dzięki temu możesz szybko przełączać się między nimi
+            bez konieczności ręcznego wpisywania komend.
+          </div>
+
+          <button
+            class="old-description-button"
+            id="changesButton2"
+            onclick="toggleOldSection('changes2', 'changesButton2', 'Zmiany')"
+            aria-expanded="false"
+            aria-controls="changes2"
+          >
+            Zmiany ▼
+          </button>
+
+          <div class="old-changes" id="changes2">
+            <ul>
+              <li>Ulepszony interfejs.</li>
+              <li>Zmieniony domyślny klawisz otwierania GUI na Prawy Shift.</li>
+              <li>Dodano obsługę poruszania się po GUI za pomocą strzałek.</li>
+            </ul>
+          </div>
+
+          <div class="old-requirements-title">Wymagania:</div>
+
+          <div class="old-requirements">
+            <div class="old-requirement">Minecraft 1.21.11</div>
+            <div class="old-requirement">Fabric</div>
+          </div>
+
+          <a
+            class="old-download-button"
+            href="/files/download/gugamc-mod-1.1.jar"
+            download="gugamc-mod-1.1.jar"
+          >
+            Pobierz wersję 1.1 ↓
+          </a>
+        </div>
+
+        <div class="older-version">
           <h3>GugaMC Mod 1.0</h3>
+          <div class="old-release-date">Data wydania: NIEZNANA</div>
 
           <button
             class="old-description-button"
             id="descriptionButton1"
-            onclick="toggleOldDescription()"
+            onclick="toggleOldSection('description1', 'descriptionButton1', 'Opis')"
             aria-expanded="false"
             aria-controls="description1"
           >
@@ -523,13 +622,13 @@
         : "Starsze wersje ▼";
     }
 
-    function toggleOldDescription() {
-      const description = document.getElementById("description1");
-      const button = document.getElementById("descriptionButton1");
-      const isOpen = description.classList.toggle("show");
+    function toggleOldSection(sectionId, buttonId, label) {
+      const section = document.getElementById(sectionId);
+      const button = document.getElementById(buttonId);
+      const isOpen = section.classList.toggle("show");
 
       button.setAttribute("aria-expanded", isOpen);
-      button.textContent = isOpen ? "Opis ▲" : "Opis ▼";
+      button.textContent = isOpen ? label + " ▲" : label + " ▼";
     }
   </script>
 
