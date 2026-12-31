@@ -17,6 +17,11 @@
       text-align: center;
       margin: 0;
       padding: 0 15px 60px;
+      transition: background 1s ease;
+    }
+
+    body.page-ready {
+      background: #061426;
     }
 
     #fireworks {
@@ -39,6 +44,12 @@
       top: 0;
       z-index: 20;
       margin: 0 -15px;
+      transition: background 1s ease, border-color 1s ease;
+    }
+
+    body.page-ready .topbar {
+      background: #0b1c32;
+      border-bottom-color: #174b83;
     }
 
     .menu-button {
@@ -92,7 +103,7 @@
       max-width: 700px;
       margin: 28px auto 0;
       padding: 20px;
-      background: linear-gradient(135deg, #191f2a, #24152f);
+      background: linear-gradient(135deg, #102d50, #172449);
       border: 1px solid #3976c9;
       border-radius: 14px;
       box-shadow: 0 0 20px rgba(22, 119, 255, 0.18);
@@ -122,12 +133,13 @@
     }
 
     .server-info {
-      background: #151515;
-      border: 1px solid #292929;
+      background: #0b2038;
+      border: 1px solid #174b83;
       border-radius: 14px;
       max-width: 430px;
       margin: 30px auto;
       padding: 25px 20px;
+      box-shadow: 0 0 22px rgba(22, 119, 255, 0.1);
     }
 
     .server-info p {
@@ -170,13 +182,13 @@
     }
 
     .mod-button {
-      background: #191f2a;
+      background: #102d50;
       border: 1px solid #2878d8;
       color: #48a0ff;
     }
 
     .mod-button:hover {
-      background: #222f42;
+      background: #17406d;
     }
 
     #message {
@@ -274,6 +286,21 @@
 
     .overlay.show {
       display: block;
+    }
+
+    #pageTransition {
+      position: fixed;
+      inset: 0;
+      background: #050505;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+
+    #pageTransition.show {
+      opacity: 1;
+      pointer-events: all;
     }
 
     #countdown {
@@ -440,6 +467,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      body,
+      .topbar,
+      #pageTransition {
+        transition: none;
+      }
+
       .celebration-title {
         animation: none;
       }
@@ -454,6 +487,8 @@
 <body>
 
   <canvas id="fireworks"></canvas>
+
+  <div id="pageTransition"></div>
 
   <header class="topbar">
     <button class="menu-button" onclick="toggleMenu()">☰</button>
@@ -574,17 +609,63 @@
       document.getElementById("overlay").classList.toggle("show");
     }
 
-    // Odliczanie i ostrzeżenie przed północą
+    // Animacja wejścia na stronę główną
 
-    const newYearDate = new Date(2027, 0, 1, 0, 0, 0);
-    const warningStart = newYearDate.getTime() - 10000;
-    const celebrationEnd = newYearDate.getTime() + 10000;
+    window.addEventListener("load", () => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.body.classList.add("page-ready");
+        });
+      });
+    });
 
-    const countdown = document.getElementById("countdown");
-    const countdownTime = document.getElementById("countdownTime");
-    const celebration = document.getElementById("newYearCelebration");
-    const animationWarning = document.getElementById("animationWarning");
+    // Animacja przejścia do innych podstron
 
+    let navigationStarted = false;
+
+    document.addEventListener("click", function(event) {
+      const link = event.target.closest("a");
+
+      if (!link || navigationStarted) return;
+
+      if (
+        link.target === "_blank" ||
+        link.hasAttribute("download") ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const destination = new URL(link.href, window.location.href);
+
+      if (
+        destination.origin !== window.location.origin ||
+        destination.href === window.location.href
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      navigationStarted = true;
+
+      document.body.classList.remove("page-ready");
+      document.getElementById("pageTransition").classList.add("show");
+
+      setTimeout(() => {
+        window.location.href = destination.href;
+      }, 650);
+    });
+
+    // System fajerwerków
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let lastFirework = 0;
     let animationDisabled = false;
     let celebrationStarted = false;
 
@@ -595,6 +676,56 @@
       particles = [];
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
     }
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function fireworksBurst(amount = 24) {
+      if (animationDisabled) return;
+
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.65;
+      const color = Math.floor(Math.random() * 360);
+
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.PI * 2 * i / amount;
+        const speed = 1.5 + Math.random() * 4;
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 65 + Math.random() * 35,
+          maxLife: 100,
+          color,
+          size: 2 + Math.random() * 2
+        });
+      }
+    }
+
+    // Odliczanie i ostrzeżenie przed północą
+
+    const newYearDate = new Date(2027, 0, 1, 0, 0, 0);
+    const warningStart = newYearDate.getTime() - 10000;
+    const celebrationEnd = newYearDate.getTime() + 10000;
+
+    const countdown = document.getElementById("countdown");
+    const countdownTime = document.getElementById("countdownTime");
+    const celebration = document.getElementById("newYearCelebration");
+    const animationWarning = document.getElementById("animationWarning");
 
     function updateCountdown() {
       const now = Date.now();
@@ -645,53 +776,6 @@
 
     updateCountdown();
     setInterval(updateCountdown, 100);
-
-    // System fajerwerków
-
-    const canvas = document.getElementById("fireworks");
-    const ctx = canvas.getContext("2d");
-
-    let particles = [];
-    let lastFirework = 0;
-
-    function resizeCanvas() {
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
-
-      canvas.width = window.innerWidth * ratio;
-      canvas.height = window.innerHeight * ratio;
-
-      canvas.style.width = window.innerWidth + "px";
-      canvas.style.height = window.innerHeight + "px";
-
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    }
-
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function fireworksBurst(amount = 24) {
-      if (animationDisabled) return;
-
-      const x = Math.random() * window.innerWidth;
-      const y = Math.random() * window.innerHeight * 0.65;
-      const color = Math.floor(Math.random() * 360);
-
-      for (let i = 0; i < amount; i++) {
-        const angle = Math.PI * 2 * i / amount;
-        const speed = 1.5 + Math.random() * 4;
-
-        particles.push({
-          x,
-          y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 65 + Math.random() * 35,
-          maxLife: 100,
-          color,
-          size: 2 + Math.random() * 2
-        });
-      }
-    }
 
     function animateFireworks(timestamp) {
       if (animationDisabled) {
