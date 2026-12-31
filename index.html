@@ -53,7 +53,7 @@
       padding: 0;
     }
 
-    .topbar a {
+    .topbar a.logo-link {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
@@ -65,6 +65,27 @@
       width: 43px;
       height: 43px;
       object-fit: contain;
+    }
+
+    .news-button {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #191f2a;
+      border: 1px solid #2878d8;
+      color: #48a0ff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 10px 13px;
+      border-radius: 8px;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .news-button:hover {
+      background: #222f42;
     }
 
     .new-year-wishes {
@@ -386,6 +407,15 @@
     }
 
     @media (max-width: 500px) {
+      .topbar {
+        padding: 0 12px;
+      }
+
+      .news-button {
+        font-size: 12px;
+        padding: 9px 10px;
+      }
+
       h1 {
         font-size: 32px;
       }
@@ -428,8 +458,12 @@
   <header class="topbar">
     <button class="menu-button" onclick="toggleMenu()">☰</button>
 
-    <a href="https://gugamc.xyz">
+    <a href="https://gugamc.xyz" class="logo-link">
       <img src="logo.png" alt="GugaMC" class="logo">
+    </a>
+
+    <a href="https://gugamc.xyz/aktualnosci" class="news-button">
+      📰 Aktualności
     </a>
   </header>
 
