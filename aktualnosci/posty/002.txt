@@ -2,7 +2,7 @@ ID: 2
 Tytul: Szczęśliwego nowego roku! 🎆
 Data: 31.12.2026
 Autor: GugaBartus
-Obraz: obrazy/22.22-nowrok.png
+Obraz: obrazy/22.22-nowyrok.png
 
 Tresc:
 - Siemka tu ja! Właściciel GugaNC
