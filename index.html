@@ -278,6 +278,60 @@
       font-variant-numeric: tabular-nums;
     }
 
+    #animationWarning {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #animationWarning.show {
+      display: flex;
+    }
+
+    .warning-box {
+      width: 100%;
+      max-width: 430px;
+      padding: 25px;
+      background: #171717;
+      border: 1px solid #d99b35;
+      border-radius: 15px;
+      box-shadow: 0 0 25px rgba(255, 170, 0, 0.2);
+    }
+
+    .warning-box h2 {
+      color: #ffd76a;
+      font-size: 23px;
+      margin: 0 0 15px;
+    }
+
+    .warning-box p {
+      color: #ddd;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .disable-animation-button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 15px 20px;
+      background: #b52b2b;
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .disable-animation-button:hover {
+      background: #d33b3b;
+    }
+
     #newYearCelebration {
       display: none;
       position: fixed;
@@ -352,6 +406,16 @@
 
       #countdown strong {
         font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .celebration-title {
+        animation: none;
+      }
+
+      #newYearCelebration.show {
+        animation: none;
       }
     }
   </style>
@@ -435,6 +499,23 @@
     <strong id="countdownTime">00:00:00</strong>
   </div>
 
+  <div id="animationWarning" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
+    <div class="warning-box">
+      <h2 id="warningTitle">⚠ Uwaga! Intensywna animacja</h2>
+      <p>
+        Za kilka sekund rozpocznie się pokaz fajerwerków
+        z migającymi efektami świetlnymi.
+        Jeśli nie chcesz oglądać animacji, możesz ją wyłączyć.
+      </p>
+      <button
+        class="disable-animation-button"
+        onclick="disableAnimation()"
+      >
+        Wyłącz animację
+      </button>
+    </div>
+  </div>
+
   <div id="newYearCelebration">
     <div class="celebration-title">
       SZCZĘŚLIWEGO<br>NOWEGO ROKU!
@@ -459,16 +540,27 @@
       document.getElementById("overlay").classList.toggle("show");
     }
 
-    // Odliczanie do Nowego Roku według lokalnego czasu użytkownika
+    // Odliczanie i ostrzeżenie przed północą
 
     const newYearDate = new Date(2027, 0, 1, 0, 0, 0);
+    const warningStart = newYearDate.getTime() - 10000;
     const celebrationEnd = newYearDate.getTime() + 10000;
 
     const countdown = document.getElementById("countdown");
     const countdownTime = document.getElementById("countdownTime");
     const celebration = document.getElementById("newYearCelebration");
+    const animationWarning = document.getElementById("animationWarning");
 
+    let animationDisabled = false;
     let celebrationStarted = false;
+
+    function disableAnimation() {
+      animationDisabled = true;
+      animationWarning.classList.remove("show");
+      celebration.classList.remove("show");
+      particles = [];
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    }
 
     function updateCountdown() {
       const now = Date.now();
@@ -483,14 +575,31 @@
           String(hours).padStart(2, "0") + ":" +
           String(minutes).padStart(2, "0") + ":" +
           String(seconds).padStart(2, "0");
-
-        return;
+      } else {
+        countdown.style.display = "none";
       }
 
-      countdown.style.display = "none";
+      if (
+        now >= warningStart &&
+        now < newYearDate.getTime() &&
+        !animationDisabled
+      ) {
+        animationWarning.classList.add("show");
+      } else {
+        animationWarning.classList.remove("show");
+      }
 
-      if (now < celebrationEnd && !celebrationStarted) {
+      if (
+        now >= newYearDate.getTime() &&
+        now < celebrationEnd &&
+        !celebrationStarted &&
+        !animationDisabled
+      ) {
         startCelebration();
+      }
+
+      if (now >= celebrationEnd) {
+        celebration.classList.remove("show");
       }
     }
 
@@ -501,7 +610,7 @@
     }
 
     updateCountdown();
-    setInterval(updateCountdown, 250);
+    setInterval(updateCountdown, 100);
 
     // System fajerwerków
 
@@ -510,7 +619,6 @@
 
     let particles = [];
     let lastFirework = 0;
-    let specialShow = false;
 
     function resizeCanvas() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -528,6 +636,8 @@
     resizeCanvas();
 
     function fireworksBurst(amount = 24) {
+      if (animationDisabled) return;
+
       const x = Math.random() * window.innerWidth;
       const y = Math.random() * window.innerHeight * 0.65;
       const color = Math.floor(Math.random() * 360);
@@ -550,11 +660,17 @@
     }
 
     function animateFireworks(timestamp) {
+      if (animationDisabled) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        return;
+      }
+
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
+      const now = Date.now();
       const specialActive =
-        Date.now() >= newYearDate.getTime() &&
-        Date.now() < celebrationEnd;
+        now >= newYearDate.getTime() &&
+        now < celebrationEnd;
 
       const interval = specialActive ? 180 : 850;
 
