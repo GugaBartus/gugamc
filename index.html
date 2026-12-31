@@ -19,6 +19,15 @@
       padding: 0 15px 60px;
     }
 
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      pointer-events: none;
+    }
+
     .topbar {
       height: 65px;
       background: #101010;
@@ -56,6 +65,29 @@
       width: 43px;
       height: 43px;
       object-fit: contain;
+    }
+
+    .new-year-wishes {
+      max-width: 700px;
+      margin: 28px auto 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #191f2a, #24152f);
+      border: 1px solid #3976c9;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(22, 119, 255, 0.18);
+    }
+
+    .new-year-wishes h2 {
+      color: #ffd76a;
+      font-size: 27px;
+      margin: 0 0 10px;
+    }
+
+    .new-year-wishes p {
+      color: #eee;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
     }
 
     h1 {
@@ -223,6 +255,82 @@
       display: block;
     }
 
+    #countdown {
+      position: fixed;
+      bottom: 15px;
+      left: 15px;
+      z-index: 15;
+      background: rgba(16, 16, 16, 0.92);
+      border: 1px solid #3976c9;
+      border-radius: 10px;
+      padding: 12px 15px;
+      color: #ffd76a;
+      font-size: 14px;
+      text-align: left;
+      box-shadow: 0 0 15px rgba(22, 119, 255, 0.2);
+    }
+
+    #countdown strong {
+      display: block;
+      font-size: 18px;
+      margin-top: 5px;
+      color: white;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #newYearCelebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    #newYearCelebration.show {
+      display: flex;
+      animation: celebrationFade 10s ease-in-out forwards;
+    }
+
+    .celebration-title {
+      color: #ffd76a;
+      font-size: clamp(35px, 8vw, 85px);
+      font-weight: 900;
+      text-shadow:
+        0 0 10px #ffdf70,
+        0 0 25px #ff8c00,
+        0 0 50px #ff4500;
+      animation: titlePulse 1s ease-in-out infinite alternate;
+    }
+
+    @keyframes titlePulse {
+      from {
+        transform: scale(1);
+        text-shadow:
+          0 0 10px #ffdf70,
+          0 0 25px #ff8c00;
+      }
+      to {
+        transform: scale(1.08);
+        text-shadow:
+          0 0 20px #fff0a0,
+          0 0 45px #ff8c00,
+          0 0 75px #ff4500;
+      }
+    }
+
+    @keyframes celebrationFade {
+      0%, 85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+
     @media (max-width: 500px) {
       h1 {
         font-size: 32px;
@@ -231,11 +339,27 @@
       .ip {
         font-size: 21px;
       }
+
+      .new-year-wishes h2 {
+        font-size: 23px;
+      }
+
+      #countdown {
+        font-size: 12px;
+        bottom: 10px;
+        left: 10px;
+      }
+
+      #countdown strong {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <canvas id="fireworks"></canvas>
 
   <header class="topbar">
     <button class="menu-button" onclick="toggleMenu()">☰</button>
@@ -262,6 +386,15 @@
       ✦ Media społecznościowe
     </a>
   </nav>
+
+  <div class="new-year-wishes">
+    <h2>🎆 Szczęśliwego Nowego Roku 2027! 🎆</h2>
+    <p>
+      Cała ekipa GugaMC życzy Wam dużo zdrowia, szczęścia,
+      spełnienia marzeń, wielu sukcesów i niezapomnianych
+      chwil w nadchodzącym roku!
+    </p>
+  </div>
 
   <h1>Witaj na GugaMC</h1>
 
@@ -297,6 +430,17 @@
     ⚙ Pobierz GugaMC Mod
   </a>
 
+  <div id="countdown">
+    🎆 Do Nowego Roku pozostało:
+    <strong id="countdownTime">00:00:00</strong>
+  </div>
+
+  <div id="newYearCelebration">
+    <div class="celebration-title">
+      SZCZĘŚLIWEGO<br>NOWEGO ROKU!
+    </div>
+  </div>
+
   <script>
     function copyIP() {
       navigator.clipboard.writeText("play.gugamc.xyz")
@@ -314,6 +458,155 @@
       document.getElementById("sidebar").classList.toggle("open");
       document.getElementById("overlay").classList.toggle("show");
     }
+
+    // Odliczanie do Nowego Roku według lokalnego czasu użytkownika
+
+    const newYearDate = new Date(2027, 0, 1, 0, 0, 0);
+    const celebrationEnd = newYearDate.getTime() + 10000;
+
+    const countdown = document.getElementById("countdown");
+    const countdownTime = document.getElementById("countdownTime");
+    const celebration = document.getElementById("newYearCelebration");
+
+    let celebrationStarted = false;
+
+    function updateCountdown() {
+      const now = Date.now();
+      const remaining = newYearDate.getTime() - now;
+
+      if (remaining > 0) {
+        const hours = Math.floor(remaining / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        countdownTime.textContent =
+          String(hours).padStart(2, "0") + ":" +
+          String(minutes).padStart(2, "0") + ":" +
+          String(seconds).padStart(2, "0");
+
+        return;
+      }
+
+      countdown.style.display = "none";
+
+      if (now < celebrationEnd && !celebrationStarted) {
+        startCelebration();
+      }
+    }
+
+    function startCelebration() {
+      celebrationStarted = true;
+      celebration.classList.add("show");
+      fireworksBurst(35);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 250);
+
+    // System fajerwerków
+
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    let particles = [];
+    let lastFirework = 0;
+    let specialShow = false;
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function fireworksBurst(amount = 24) {
+      const x = Math.random() * window.innerWidth;
+      const y = Math.random() * window.innerHeight * 0.65;
+      const color = Math.floor(Math.random() * 360);
+
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.PI * 2 * i / amount;
+        const speed = 1.5 + Math.random() * 4;
+
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 65 + Math.random() * 35,
+          maxLife: 100,
+          color,
+          size: 2 + Math.random() * 2
+        });
+      }
+    }
+
+    function animateFireworks(timestamp) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      const specialActive =
+        Date.now() >= newYearDate.getTime() &&
+        Date.now() < celebrationEnd;
+
+      const interval = specialActive ? 180 : 850;
+
+      if (timestamp - lastFirework > interval) {
+        fireworksBurst(specialActive ? 45 : 24);
+        lastFirework = timestamp;
+      }
+
+      if (specialActive && Math.random() < 0.12) {
+        fireworksBurst(55);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += 0.025;
+        particle.vx *= 0.99;
+        particle.vy *= 0.99;
+        particle.life--;
+
+        const opacity = Math.max(0, particle.life / particle.maxLife);
+
+        ctx.beginPath();
+        ctx.arc(
+          particle.x,
+          particle.y,
+          particle.size,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle =
+          `hsla(${particle.color}, 100%, 65%, ${opacity})`;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor =
+          `hsla(${particle.color}, 100%, 65%, ${opacity})`;
+
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (particle.life <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(animateFireworks);
+    }
+
+    requestAnimationFrame(animateFireworks);
   </script>
 
 </body>
