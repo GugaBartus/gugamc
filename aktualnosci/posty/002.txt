@@ -1,8 +1,10 @@
 ID: 2
-Tytul: TESTOWY POST
-Data: TEST
-Autor: TEST
-Obraz: obrazy/Untitled164_20261216201934.png
+Tytul: Szczęśliwego nowego roku! 🎆
+Data: 31.12.2026
+Autor: GugaBartus
+Obraz: NONE
 
 Tresc:
-- TEST
+- Siemka tu ja! Właściciel GugaNC
+- Chciałbym wam życzyć dużo zdrowia, przyjaciół i wiele innych rzeczy! 
+- Piszę to o 22:22 potwierdzą wam to zdjęcia załączone
