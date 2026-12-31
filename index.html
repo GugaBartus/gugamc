@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="pl">
+<!DOCTYPE html><html lang="pl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GugaMC - Serwer Minecraft</title>
-
-  <style>
+  <title>GugaMC - Serwer Minecraft</title>  <style>
     * {
       box-sizing: border-box;
     }
@@ -53,15 +50,21 @@
     }
 
     .menu-button {
-      background: #1677ff;
+      background: #292929;
       color: white;
-      border: none;
+      border: 1px solid #444;
       border-radius: 7px;
       width: 38px;
       height: 36px;
       font-size: 19px;
       cursor: pointer;
       padding: 0;
+      transition: background 1s ease, border-color 1s ease;
+    }
+
+    body.page-ready .menu-button {
+      background: #1677ff;
+      border-color: #2878d8;
     }
 
     .topbar a.logo-link {
@@ -83,19 +86,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #191f2a;
-      border: 1px solid #2878d8;
-      color: #48a0ff;
+      background: #191919;
+      border: 1px solid #444;
+      color: #ddd;
       text-decoration: none;
       font-size: 14px;
       font-weight: bold;
       padding: 10px 13px;
       border-radius: 8px;
-      transition: background 0.2s;
+      transition: background 1s ease, color 1s ease, border-color 1s ease;
       white-space: nowrap;
     }
 
+    body.page-ready .news-button {
+      background: #191f2a;
+      border-color: #2878d8;
+      color: #48a0ff;
+    }
+
     .news-button:hover {
+      background: #222;
+    }
+
+    body.page-ready .news-button:hover {
       background: #222f42;
     }
 
@@ -103,9 +116,16 @@
       max-width: 700px;
       margin: 28px auto 0;
       padding: 20px;
-      background: linear-gradient(135deg, #102d50, #172449);
-      border: 1px solid #3976c9;
+      background: #111;
+      border: 1px solid #292929;
       border-radius: 14px;
+      box-shadow: none;
+      transition: background 1s ease, border-color 1s ease, box-shadow 1s ease;
+    }
+
+    body.page-ready .new-year-wishes {
+      background: linear-gradient(135deg, #102d50, #172449);
+      border-color: #3976c9;
       box-shadow: 0 0 20px rgba(22, 119, 255, 0.18);
     }
 
@@ -133,12 +153,19 @@
     }
 
     .server-info {
-      background: #0b2038;
-      border: 1px solid #174b83;
+      background: #111;
+      border: 1px solid #292929;
       border-radius: 14px;
       max-width: 430px;
       margin: 30px auto;
       padding: 25px 20px;
+      box-shadow: none;
+      transition: background 1s ease, border-color 1s ease, box-shadow 1s ease;
+    }
+
+    body.page-ready .server-info {
+      background: #0b2038;
+      border-color: #174b83;
       box-shadow: 0 0 22px rgba(22, 119, 255, 0.1);
     }
 
@@ -163,31 +190,49 @@
     .copy-button,
     .mod-button {
       display: inline-block;
-      background: #1677ff;
+      background: #292929;
       color: white;
-      border: none;
+      border: 1px solid #444;
       padding: 14px 25px;
       border-radius: 9px;
       font-size: 17px;
       font-weight: bold;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: background 1s ease, color 1s ease, border-color 1s ease;
       margin: 6px;
     }
 
-    .copy-button:hover,
-    .mod-button:hover {
+    body.page-ready .copy-button {
+      background: #1677ff;
+      border-color: #1677ff;
+    }
+
+    .copy-button:hover {
+      background: #383838;
+    }
+
+    body.page-ready .copy-button:hover {
       background: #0861df;
     }
 
     .mod-button {
+      background: #171717;
+      border-color: #444;
+      color: #ddd;
+    }
+
+    body.page-ready .mod-button {
       background: #102d50;
-      border: 1px solid #2878d8;
+      border-color: #2878d8;
       color: #48a0ff;
     }
 
     .mod-button:hover {
+      background: #252525;
+    }
+
+    body.page-ready .mod-button:hover {
       background: #17406d;
     }
 
@@ -225,11 +270,16 @@
       background: #111;
       border-right: 1px solid #292929;
       z-index: 30;
-      transition: left 0.3s ease;
+      transition: left 0.3s ease, background 1s ease, border-color 1s ease;
       padding-top: 75px;
       text-align: left;
       display: flex;
       flex-direction: column;
+    }
+
+    body.page-ready .sidebar {
+      background: #0b1c32;
+      border-right-color: #174b83;
     }
 
     .sidebar.open {
@@ -242,10 +292,15 @@
       text-decoration: none;
       padding: 18px 25px;
       font-size: 17px;
+      transition: background 1s ease, color 1s ease;
     }
 
     .sidebar a:hover {
       background: #222;
+    }
+
+    body.page-ready .sidebar a:hover {
+      background: #17406d;
     }
 
     .help-link {
@@ -255,12 +310,23 @@
     .social-link {
       margin-bottom: 15px;
       border-top: 1px solid #333;
-      color: #48a0ff !important;
+      color: #aaa !important;
       font-weight: bold;
+      background: #191919;
+      transition: background 1s ease, color 1s ease, border-color 1s ease;
+    }
+
+    body.page-ready .social-link {
+      border-top-color: #174b83;
+      color: #48a0ff !important;
       background: #191f2a;
     }
 
     .social-link:hover {
+      background: #292929 !important;
+    }
+
+    body.page-ready .social-link:hover {
       background: #222f42 !important;
     }
 
@@ -288,33 +354,25 @@
       display: block;
     }
 
-    #pageTransition {
-      position: fixed;
-      inset: 0;
-      background: #050505;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.65s ease;
-    }
-
-    #pageTransition.show {
-      opacity: 1;
-      pointer-events: all;
-    }
-
     #countdown {
       position: fixed;
       bottom: 15px;
       left: 15px;
       z-index: 15;
-      background: rgba(16, 16, 16, 0.92);
-      border: 1px solid #3976c9;
+      background: #111;
+      border: 1px solid #333;
       border-radius: 10px;
       padding: 12px 15px;
       color: #ffd76a;
       font-size: 14px;
       text-align: left;
+      box-shadow: none;
+      transition: background 1s ease, border-color 1s ease, box-shadow 1s ease;
+    }
+
+    body.page-ready #countdown {
+      background: rgba(16, 16, 16, 0.92);
+      border-color: #3976c9;
       box-shadow: 0 0 15px rgba(22, 119, 255, 0.2);
     }
 
@@ -469,7 +527,16 @@
     @media (prefers-reduced-motion: reduce) {
       body,
       .topbar,
-      #pageTransition {
+      .menu-button,
+      .news-button,
+      .new-year-wishes,
+      .server-info,
+      .copy-button,
+      .mod-button,
+      .sidebar,
+      .sidebar a,
+      .social-link,
+      #countdown {
         transition: none;
       }
 
@@ -481,94 +548,62 @@
         animation: none;
       }
     }
-  </style>
-</head>
-
-<body>
-
-  <canvas id="fireworks"></canvas>
-
-  <div id="pageTransition"></div>
+  </style></head><body><canvas id="fireworks"></canvas>
 
   <header class="topbar">
-    <button class="menu-button" onclick="toggleMenu()">☰</button>
+    <button class="menu-button" onclick="toggleMenu()">☰</button><a href="https://gugamc.xyz" class="logo-link">
+  <img src="logo.png" alt="GugaMC" class="logo">
+</a>
 
-    <a href="https://gugamc.xyz" class="logo-link">
-      <img src="logo.png" alt="GugaMC" class="logo">
-    </a>
+<a href="https://gugamc.xyz/aktualnosci" class="news-button">
+  📰 Aktualności
+</a>
 
-    <a href="https://gugamc.xyz/aktualnosci" class="news-button">
-      📰 Aktualności
-    </a>
-  </header>
+  </header>  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>  <nav class="sidebar" id="sidebar">
+    <button class="close-button" onclick="toggleMenu()">✕</button><a href="https://gugamc.xyz">Strona główna</a>
+<a href="https://gugamc.xyz/administracja">Administracja serwera</a>
+<a href="https://gugamc.xyz/mod">GugaMC Mod</a>
 
-  <div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<a href="https://gugamc.xyz/pomoc" class="help-link">
+  Pomoc
+</a>
 
-  <nav class="sidebar" id="sidebar">
-    <button class="close-button" onclick="toggleMenu()">✕</button>
+<a href="https://gugamc.xyz/sociale" class="social-link">
+  ✦ Media społecznościowe
+</a>
 
-    <a href="https://gugamc.xyz">Strona główna</a>
-    <a href="https://gugamc.xyz/administracja">Administracja serwera</a>
-    <a href="https://gugamc.xyz/mod">GugaMC Mod</a>
-
-    <a href="https://gugamc.xyz/pomoc" class="help-link">
-      Pomoc
-    </a>
-
-    <a href="https://gugamc.xyz/sociale" class="social-link">
-      ✦ Media społecznościowe
-    </a>
-  </nav>
-
-  <div class="new-year-wishes">
+  </nav>  <div class="new-year-wishes">
     <h2>🎆 Szczęśliwego Nowego Roku 2027! 🎆</h2>
     <p>
       Cała ekipa GugaMC życzy Wam dużo zdrowia, szczęścia,
       spełnienia marzeń, wielu sukcesów i niezapomnianych
       chwil w nadchodzącym roku!
     </p>
-  </div>
+  </div>  <h1>Witaj na GugaMC</h1>  <p>Dołącz do naszej społeczności Minecraft!</p>  <section class="server-info"><p>IP serwera:</p>
+<div class="ip">play.gugamc.xyz</div>
 
-  <h1>Witaj na GugaMC</h1>
+<div class="version">Wersja: 1.21.3+</div>
 
-  <p>Dołącz do naszej społeczności Minecraft!</p>
+<button class="copy-button" onclick="copyIP()">
+  📋 Kopiuj IP
+</button>
 
-  <section class="server-info">
+<div id="message"></div>
 
-    <p>IP serwera:</p>
-    <div class="ip">play.gugamc.xyz</div>
-
-    <div class="version">Wersja: 1.21.3+</div>
-
-    <button class="copy-button" onclick="copyIP()">
-      📋 Kopiuj IP
-    </button>
-
-    <div id="message"></div>
-
-  </section>
-
-  <div class="warning">
+  </section>  <div class="warning">
     <strong>⚠ UWAGA! Nieaktualne adresy serwera!</strong>
     Aktualny adres serwera GugaMC to
-    <b>play.gugamc.xyz</b>.
+    <b>play.gugamc.xyz</b>.Jeśli na listach serwerów lub w innych miejscach
+widzisz adresy takie jak <b>gugamc.aternos.me</b>
+lub <b>gugamc.cldly.gg</b>, pamiętaj, że są to
+nieaktualne adresy. Korzystaj wyłącznie z aktualnego IP!
 
-    Jeśli na listach serwerów lub w innych miejscach
-    widzisz adresy takie jak <b>gugamc.aternos.me</b>
-    lub <b>gugamc.cldly.gg</b>, pamiętaj, że są to
-    nieaktualne adresy. Korzystaj wyłącznie z aktualnego IP!
-  </div>
-
-  <a href="https://gugamc.xyz/mod" class="mod-button">
+  </div>  <a href="https://gugamc.xyz/mod" class="mod-button">
     ⚙ Pobierz GugaMC Mod
-  </a>
-
-  <div id="countdown">
+  </a>  <div id="countdown">
     🎆 Do Nowego Roku pozostało:
     <strong id="countdownTime">00:00:00</strong>
-  </div>
-
-  <div id="animationWarning" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
+  </div>  <div id="animationWarning" role="dialog" aria-modal="true" aria-labelledby="warningTitle">
     <div class="warning-box">
       <h2 id="warningTitle">⚠ Uwaga! Intensywna animacja</h2>
       <p>
@@ -583,15 +618,11 @@
         Wyłącz animację
       </button>
     </div>
-  </div>
-
-  <div id="newYearCelebration">
+  </div>  <div id="newYearCelebration">
     <div class="celebration-title">
       SZCZĘŚLIWEGO<br>NOWEGO ROKU!
     </div>
-  </div>
-
-  <script>
+  </div>  <script>
     function copyIP() {
       navigator.clipboard.writeText("play.gugamc.xyz")
         .then(() => {
@@ -619,7 +650,7 @@
       });
     });
 
-    // Animacja przejścia do innych podstron
+    // Animacja powrotu do czarnego stylu przed przejściem
 
     let navigationStarted = false;
 
@@ -652,11 +683,10 @@
       navigationStarted = true;
 
       document.body.classList.remove("page-ready");
-      document.getElementById("pageTransition").classList.add("show");
 
       setTimeout(() => {
         window.location.href = destination.href;
-      }, 650);
+      }, 1000);
     });
 
     // System fajerwerków
@@ -827,21 +857,4 @@
 
         ctx.shadowBlur = 12;
         ctx.shadowColor =
-          `hsla(${particle.color}, 100%, 65%, ${opacity})`;
-
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        if (particle.life <= 0) {
-          particles.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(animateFireworks);
-    }
-
-    requestAnimationFrame(animateFireworks);
-  </script>
-
-</body>
-</html>
+          `hsla(${partic
